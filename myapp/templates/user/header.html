@@ -1,0 +1,179 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Community Issue Resolver</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Community Issue Reporting System" name="keywords">
+    <meta content="A platform to report and track community issues" name="description">
+
+    <!-- Favicon -->
+    <link href="{% static 'user/img/favicon.ico' %}" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet"> 
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Flaticon Font -->
+    <link href="{% static 'user/lib/flaticon/font/flaticon.css' %}" rel="stylesheet">
+
+    <!-- Libraries -->
+    <link href="{% static 'user/lib/lightbox/css/lightbox.min.css' %}" rel="stylesheet">
+
+    <!-- Bootstrap Style -->
+    <link href="{% static 'user/css/style.css' %}" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+</head>
+
+<body>
+    <!-- Topbar Start -->
+    <div class="container-fluid bg-dark py-3">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-md-6 text-center text-lg-left mb-2 mb-lg-0">
+                    <div class="d-inline-flex align-items-center">
+                        <a class="text-white pr-3" href="">FAQs</a>
+                        <span class="text-white">|</span>
+                        <a class="text-white px-3" href="">Help</a>
+                        <span class="text-white">|</span>
+                        <a class="text-white pl-3" href="">Support</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 text-center text-lg-right">
+                    <div class="d-inline-flex align-items-center">
+                        <a class="text-white px-3"><i class="fab fa-facebook-f"></i></a>
+                        <a class="text-white px-3"><i class="fab fa-twitter"></i></a>
+                        <a class="text-white px-3"><i class="fab fa-instagram"></i></a>
+                        <a class="text-white px-3"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+
+    <!-- Navbar Start -->
+    <div class="container-fluid position-relative nav-bar p-0">
+        <div class="container position-relative" style="z-index: 9;">
+            <nav class="navbar navbar-expand-lg bg-secondary navbar-dark py-3 py-lg-0 pl-3 pl-lg-5">
+
+                <a href="/" class="navbar-brand">
+                    <h1 class="m-0 display-5 text-white">
+                        <span class="text-primary">Community Issue</span> Resolver
+                    </h1>
+                </a>
+
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-between px-3" id="navbarCollapse">
+                    <div class="navbar-nav ml-auto py-0">
+                        <a href="{% url 'user_home' %}" class="nav-item nav-link active">Home</a>
+                        <a href="{% url 'about' %}" class="nav-item nav-link">About</a>
+                         <a href="{% url 'complaint_register' %}" class="nav-item nav-link">Add Complaint</a>
+                         <a href="{% url 'user_complaints_view' %}" class="nav-item nav-link">View Complaint Status</a>
+                         <a href="{% url 'feedback' %}" class="nav-item nav-link">Feedback</a>
+                        <a href="{% url 'common_logout' %}" class="nav-item nav-link">Logout</a>
+                        
+                    </div>
+                </div>
+
+            </nav>
+        </div>
+    </div>
+    <!-- Navbar End -->
+
+
+    <!-- Under Nav Start -->
+    <div class="container-fluid bg-white py-3">
+        <div class="container">
+            <div class="row">
+
+                <div class="col-lg-4 text-left mb-3 mb-lg-0">
+                    <div class="d-inline-flex text-left">
+                        <h1 class="flaticon-office font-weight-normal text-primary m-0 mr-3"></h1>
+                        <div class="d-flex flex-column">
+                            <h5>Head Office</h5>
+                            <p class="m-0">Local Municipality, City Center</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 text-left text-lg-center mb-3 mb-lg-0">
+                    <div class="d-inline-flex text-left">
+                        <h1 class="flaticon-email font-weight-normal text-primary m-0 mr-3"></h1>
+                        <div class="d-flex flex-column">
+                            <h5>Email Support</h5>
+                            <p class="m-0">support@communityresolver.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 text-left text-lg-right mb-3 mb-lg-0">
+                    <div class="d-inline-flex text-left">
+                        <h1 class="flaticon-telephone font-weight-normal text-primary m-0 mr-3"></h1>
+                        <div class="d-flex flex-column">
+                            <h5>Helpline</h5>
+                            <p class="m-0">+91 98765 43210</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- Under Nav End -->
+
+
+    {% block content %}
+    {% endblock %}
+
+
+    <!-- Footer Start -->
+    <div class="container-fluid bg-secondary text-white pt-4 mt-5">
+        <div class="container text-center pb-3">
+
+            <p class="m-0">
+                © 2025 Community Issue Resolver. All Rights Reserved.
+            </p>
+
+            <small class="text-light">
+                A platform dedicated to improving local communities by enabling easy issue reporting and quick resolutions.
+            </small>
+
+        </div>
+    </div>
+    <!-- Footer End -->
+
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+
+    <script src="{% static 'user/lib/lightbox/js/lightbox.min.js' %}"></script>
+
+    <!-- Contact Javascript File -->
+    <script src="{% static 'user/mail/jqBootstrapValidation.min.js' %}"></script>
+    <script src="{% static 'user/mail/contact.js' %}"></script>
+
+    <!-- Template Javascript -->
+    <script src="{% static 'user/js/main.js' %}"></script>
+
+</body>
+
+</html>

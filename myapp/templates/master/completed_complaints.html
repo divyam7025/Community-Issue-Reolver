@@ -1,0 +1,112 @@
+{% extends 'master/header.html' %}
+{% block content %}
+
+<style>
+  .complaints-container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    background: #ffffffcc;
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+  }
+
+  h4 {
+    color: #0d6efd;
+    font-weight: 700;
+    margin-bottom: 1.8rem;
+    text-align: center;
+  }
+
+  table {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  thead {
+    background: linear-gradient(45deg, #0d6efd, #6610f2);
+    color: #fff;
+  }
+
+  tbody tr:hover {
+    background-color: #f1f6ff;
+  }
+
+  tbody td {
+    vertical-align: middle;
+  }
+
+  .img-thumb {
+    width: 100px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(13, 110, 253, 0.15);
+  }
+
+  .no-image {
+    font-style: italic;
+    color: #888;
+  }
+
+  @media (max-width: 768px) {
+    .complaints-container {
+      padding: 1rem;
+    }
+    table {
+      font-size: 0.9rem;
+    }
+    .img-thumb {
+      width: 70px;
+      height: 50px;
+    }
+  }
+</style>
+
+<div class="complaints-container">
+
+  <h4>Completed Complaints</h4>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover text-center align-middle mb-0">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Subject</th>
+          <th>Description</th>
+          <th>Worker</th>
+          <th>Image</th>
+          <th>Completed On</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in complaints %}
+          <tr>
+            <td>{{ c.user.name }}</td>
+            <td class="fw-semibold">{{ c.subject }}</td>
+            <td style="max-width: 250px; white-space: normal; word-wrap: break-word;">
+              {{ c.complaint|truncatewords:25 }}
+            </td>
+            <td>{{ c.assigned_worker.name }}</td>
+            <td>
+              {% if c.image %}
+                <img src="{{ c.image.url }}" alt="Complaint Image" class="img-thumb" loading="lazy" />
+              {% else %}
+                <span class="no-image">No Image</span>
+              {% endif %}
+            </td>
+            <td>{{ c.created_at|date:"d M Y" }}</td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="6" class="text-muted fst-italic py-4">No completed complaints found.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+{% endblock %}

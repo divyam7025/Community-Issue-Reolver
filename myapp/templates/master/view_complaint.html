@@ -1,0 +1,187 @@
+{% extends 'master/header.html' %}
+{% block content %}
+
+<style>
+  .complaints-container {
+    max-width: 900px;
+    margin: 2.5rem auto;
+    background: #ffffffdd;
+    backdrop-filter: blur(8px);
+    border-radius: 14px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    padding: 2rem 2.5rem;
+  }
+
+  h4 {
+    color: #0d6efd;
+    font-weight: 700;
+    margin-bottom: 1.8rem;
+    text-align: center;
+    letter-spacing: 0.04em;
+  }
+
+  table {
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  thead {
+    background: linear-gradient(45deg, #0d6efd, #6610f2);
+    color: white;
+  }
+
+  tbody tr:hover {
+    background-color: #f5f8ff;
+  }
+
+  tbody td {
+    vertical-align: middle;
+  }
+
+  .btn-assign {
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 6px 12px;
+    transition: background-color 0.25s ease;
+  }
+  .btn-assign:hover {
+    background-color: #0040c8;
+    color: white;
+  }
+
+  .status-badge {
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 12px;
+    color: white;
+    display: inline-block;
+    min-width: 80px;
+    text-align: center;
+  }
+  .status-pending {
+    background-color: #ffc107;
+  }
+  .status-inprogress {
+    background-color: #0d6efd;
+  }
+  .status-resolved {
+    background-color: #198754;
+  }
+  .status-rejected {
+    background-color: #dc3545;
+  }
+
+  .user-toggle {
+    cursor: pointer;
+    color: #0d6efd;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  .user-details-row {
+    display: none;
+    background-color: #f8f9fa;
+  }
+
+  .user-details-row td {
+    text-align: left;
+    padding: 10px 20px;
+  }
+
+  @media (max-width: 768px) {
+    .complaints-container {
+      padding: 1rem 1.5rem;
+    }
+    table {
+      font-size: 0.9rem;
+    }
+    .btn-assign {
+      padding: 5px 10px;
+      font-size: 0.85rem;
+    }
+  }
+</style>
+
+<div class="complaints-container">
+  <h4>Pending Complaints</h4>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Subject</th>
+          <th>Status</th>
+          <th>Assigned Worker</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in complaints %}
+          <tr>
+            <td>
+              <span class="user-toggle" onclick="toggleDetails('details{{ c.user.user_id }}')">
+                {{ c.user.name }}
+              </span>
+            </td>
+            <td class="fw-semibold">{{ c.subject }}</td>
+            <td>
+              {% if c.status == "Pending" %}
+                <span class="status-badge status-pending">{{ c.status }}</span>
+              {% elif c.status == "In Progress" %}
+                <span class="status-badge status-inprogress">{{ c.status }}</span>
+              {% elif c.status == "Resolved" %}
+                <span class="status-badge status-resolved">{{ c.status }}</span>
+              {% elif c.status == "Rejected" %}
+                <span class="status-badge status-rejected">{{ c.status }}</span>
+              {% else %}
+                <span class="status-badge">{{ c.status }}</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if c.assigned_worker %}
+                {{ c.assigned_worker.name }}
+              {% else %}
+                <em class="text-muted">Not Assigned</em>
+              {% endif %}
+            </td>
+            <td>
+              <a href="{% url 'assign_worker' c.complaint_id %}" class="btn btn-primary btn-assign">
+                <i class="fa-solid fa-user-plus me-1"></i> Assign Worker
+              </a>
+            </td>
+          </tr>
+
+          <!-- Inline user details row -->
+          <tr id="details{{ c.user.user_id }}" class="user-details-row">
+            <td colspan="5">
+              <strong>User ID:</strong> {{ c.user.user_id }}<br>
+              <strong>Name:</strong> {{ c.user.name }}<br>
+              <strong>Phone:</strong> {{ c.user.phone }}<br>
+              <strong>Email:</strong> {{ c.user.email }}<br>
+              <strong>Address:</strong> {{ c.user.address }}
+            </td>
+          </tr>
+
+        {% empty %}
+          <tr>
+            <td colspan="5" class="text-muted fst-italic py-4">No pending complaints</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  function toggleDetails(id) {
+    const row = document.getElementById(id);
+    if (row.style.display === "table-row") {
+      row.style.display = "none";
+    } else {
+      row.style.display = "table-row";
+    }
+  }
+</script>
+
+{% endblock %}

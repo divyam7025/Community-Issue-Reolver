@@ -1,0 +1,47 @@
+{% extends 'worker/header.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <h4>Update Complaint</h4>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- Description -->
+        <div class="mb-3">
+            <label>Description</label>
+            <textarea name="description" class="form-control" rows="4" required>
+{{ complaint.complaint }}</textarea>
+        </div>
+
+        <!-- Status -->
+        <div class="mb-3">
+            <label>Status</label>
+            <select name="status" class="form-control">
+                {% for key, value in complaint.status_choices %}
+                    <option value="{{ key }}"
+                        {% if complaint.status == key %}selected{% endif %}>
+                        {{ value }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Image -->
+        <div class="mb-3">
+            <label>Upload / Change Image</label>
+            <input type="file" name="image" class="form-control">
+
+            {% if complaint.image %}
+                <img src="{{ complaint.image.url }}" width="120" class="mt-2">
+            {% endif %}
+        </div>
+
+        <button class="btn btn-success">Update</button>
+        <a href="{% url 'worker_assigned_complaints' %}" class="btn btn-secondary">
+            Cancel
+        </a>
+    </form>
+</div>
+
+{% endblock %}

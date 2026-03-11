@@ -1,0 +1,87 @@
+{% extends "master/header.html" %}
+{% load static %}
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- Title -->
+    <h2 class="text-center p-3 mb-4 rounded"
+        style="background-color: #dbe7ff; color: #003c8f;">
+        Community Issue Resolver – Admin Panel
+    </h2>
+
+    <h3 class="text-center mb-4" style="color: #005bb5;">
+        <b>Dashboard</b>
+    </h3>
+
+    <p class="text-center mb-5" style="font-size: 1.1rem; color: #444;">
+        Manage Community Complaints, Users, Field Workers & Real-time Issue Tracking
+    </p>
+
+    <!-- DASHBOARD CARDS -->
+    <div class="row g-4">
+
+        <!-- Complaints -->
+        <div class="col-md-4">
+            <div class="p-4 shadow-sm rounded text-center"
+                style="background-color: #e6f0ff; border-left: 6px solid #003c8f;">
+                <h4 style="color: #003c8f;">Total Complaints</h4>
+                <p>View and manage all reported issues.</p>
+            </div>
+        </div>
+
+        <!-- Pending Issues -->
+        <div class="col-md-4">
+            <div class="p-4 shadow-sm rounded text-center"
+                style="background-color: #fff7d9; border-left: 6px solid #ffca28;">
+                <h4 style="color: #b88600;">Pending Issues</h4>
+                <p>Unresolved or in-progress complaints.</p>
+            </div>
+        </div>
+
+        <!-- Resolved Issues -->
+        <div class="col-md-4">
+            <div class="p-4 shadow-sm rounded text-center"
+                style="background-color: #e8ffe6; border-left: 6px solid #28a745;">
+                <h4 style="color: #1b7f33;">Resolved Issues</h4>
+                <p>Successfully completed and closed tasks.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SECOND ROW -->
+    <div class="row g-4 mt-4">
+
+        <!-- Users -->
+        <div class="col-md-4">
+            <div class="p-4 shadow-sm rounded text-center"
+                style="background-color: #edf4ff; border-left: 6px solid #005bb5;">
+                <h4 style="color: #005bb5;">Users</h4>
+                <p>Manage citizen and admin accounts.</p>
+            </div>
+        </div>
+
+        <!-- Field Workers -->
+        <div class="col-md-4">
+            <div class="p-4 shadow-sm rounded text-center"
+                style="background-color: #ffecec; border-left: 6px solid #d9534f;">
+                <h4 style="color: #b52b27;">Field Workers</h4>
+                <p>Assign tasks and track worker actions.</p>
+            </div>
+        </div>
+
+        <!-- Analytics -->
+        <div class="col-md-4">
+            <div class="p-4 shadow-sm rounded text-center"
+                style="background-color: #f4f9ff; border-left: 6px solid #17a2b8;">
+                <h4 style="color: #117a8b;">Analytics</h4>
+                <p>View daily trends & graphical insights.</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

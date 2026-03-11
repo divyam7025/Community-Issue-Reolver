@@ -1,0 +1,62 @@
+{% extends "worker/header.html" %}
+{% load static %}
+
+{% block content %}
+
+<h2 class="fw-bold mb-2" style="color:#005f85;">Welcome, {{ worker_data.name }} </h2>
+<p class="text-muted mb-4">Here is your today's overview. Stay safe and keep serving the community!</p>
+
+<div class="row g-4">
+
+    <!-- Assigned Tasks -->
+    <div class="col-md-4">
+        <div class="p-4 bg-white shadow-sm rounded" style="border-left:6px solid #0077a7;">
+            <i class="fa-solid fa-list-check fs-1 mb-2" style="color:#0077a7;"></i>
+            <h4>Assigned Tasks</h4>
+            <p class="text-muted">View tasks assigned by Admin and update progress.</p>
+        </div>
+    </div>
+
+    <!-- Active Jobs -->
+    <div class="col-md-4">
+        <div class="p-4 bg-white shadow-sm rounded" style="border-left:6px solid #ffb22c;">
+            <i class="fa-solid fa-spinner fs-1 mb-2" style="color:#ffb22c;"></i>
+            <h4>Active Jobs</h4>
+            <p class="text-muted">Your ongoing work updates appear here.</p>
+        </div>
+    </div>
+
+    <!-- Completed Work -->
+    <div class="col-md-4">
+        <div class="p-4 bg-white shadow-sm rounded" style="border-left:6px solid #28a745;">
+            <i class="fa-solid fa-check-double fs-1 mb-2" style="color:#28a745;"></i>
+            <h4>Completed Work</h4>
+            <p class="text-muted">See your completed service history.</p>
+        </div>
+    </div>
+
+</div>
+
+<div class="row g-4 mt-3">
+
+    <!-- Messages -->
+    <div class="col-md-6">
+        <div class="p-4 bg-white shadow-sm rounded" style="border-left:6px solid #d63384;">
+            <i class="fa-solid fa-envelope fs-1 mb-2" style="color:#d63384;"></i>
+            <h4>Messages</h4>
+            <p class="text-muted">Receive alerts and communication from Admin.</p>
+        </div>
+    </div>
+
+    <!-- Profile -->
+    <div class="col-md-6">
+        <div class="p-4 bg-white shadow-sm rounded" style="border-left:6px solid #0d6efd;">
+            <i class="fa-solid fa-user fs-1 mb-2" style="color:#0d6efd;"></i>
+            <h4>My Profile</h4>
+            <p class="text-muted">View and update your worker details.</p>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

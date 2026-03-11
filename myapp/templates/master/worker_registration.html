@@ -1,0 +1,230 @@
+{% extends 'master/header.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    .register-card {
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    .register-header {
+        background: linear-gradient(135deg, #007bff, #00c6ff);
+        padding: 20px;
+    }
+    .form-control, .form-select {
+        border-radius: 10px;
+    }
+    label {
+        font-weight: 500;
+    }
+    small {
+        font-size: 13px;
+    }
+</style>
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+
+            <div class="card shadow register-card">
+                <div class="register-header text-white text-center">
+                    <h4>Worker Registration</h4>
+                    <p class="mb-0">Register a new service worker</p>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form method="post" onsubmit="return validateWorkerForm();">
+                        {% csrf_token %}
+
+                        <!-- BASIC DETAILS -->
+                        <h6 class="text-primary mb-3">Basic Details</h6>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label>Name</label>
+                                <input type="text" id="name" name="name" class="form-control">
+                                <small class="text-danger" id="nameError"></small>
+                            </div>
+                            <div class="col-md-6">
+                                <label>Phone</label>
+                                <input type="text" id="phone" name="phone" class="form-control">
+                                <small class="text-danger" id="phoneError"></small>
+                            </div>
+                        </div>
+
+                        <!-- LOGIN DETAILS -->
+                        <h6 class="text-primary mb-3">Login Credentials</h6>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label>Username</label>
+                                <input type="text" id="username" name="username" class="form-control">
+                                <small class="text-danger" id="usernameError"></small>
+                            </div>
+                            <div class="col-md-6">
+                                <label>Password</label>
+                                <input type="password" id="password" name="password" class="form-control">
+                                <small class="text-danger" id="passwordError"></small>
+                            </div>
+                        </div>
+
+                        <!-- CONTACT DETAILS -->
+                        <h6 class="text-primary mb-3">Contact Details</h6>
+
+                        <div class="mb-3">
+                            <label>Email</label>
+                            <input type="email" id="email" name="email" class="form-control">
+                            <small class="text-danger" id="emailError"></small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Address</label>
+                            <textarea name="address" class="form-control" rows="3"></textarea>
+                        </div>
+
+                        <!-- WORK DETAILS -->
+                        <h6 class="text-primary mb-3">Work Details</h6>
+
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label>Category</label>
+                                <select name="category" class="form-select">
+                                    <option value="">Select Category</option>
+                                    {% for c in categories %}
+                                        <option value="{{ c.category_id }}">{{ c.name }}</option>
+                                    {% endfor %}
+                                </select>
+                                <small class="text-danger" id="categoryError"></small>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label>State</label>
+                                <select name="state" id="stateSelect" class="form-select">
+                                    <option value="">Select State</option>
+                                    {% for s in states %}
+                                        <option value="{{ s.state_id }}">{{ s.state_name }}</option>
+                                    {% endfor %}
+                                </select>
+                                <small class="text-danger" id="stateError"></small>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label>District</label>
+                                <select name="district" id="districtSelect" class="form-select">
+                                    <option value="">Select District</option>
+                                    {% for d in districts %}
+                                        <option value="{{ d.district_id }}" data-state="{{ d.state.state_id }}">
+                                            {{ d.district_name }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                                <small class="text-danger" id="districtError"></small>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label>Place</label>
+                            <input type="text" name="place" class="form-control">
+                        </div>
+
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-success px-5">
+                                Register Worker
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- STATE → DISTRICT FILTER -->
+<script>
+document.getElementById('stateSelect').addEventListener('change', function () {
+    let stateId = this.value;
+    let districtSelect = document.getElementById('districtSelect');
+    districtSelect.value = "";
+
+    for (let option of districtSelect.options) {
+        let optionState = option.getAttribute('data-state');
+        option.style.display = (!optionState || optionState === stateId) ? "block" : "none";
+    }
+});
+</script>
+
+<!-- FORM VALIDATION -->
+<script>
+function validateWorkerForm() {
+    let valid = true;
+
+    // Values
+    let name = document.getElementById("name").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let username = document.getElementById("username").value.trim();
+    let password = document.getElementById("password").value;
+    let email = document.getElementById("email").value.trim();
+    let category = document.querySelector("select[name='category']").value;
+    let state = document.getElementById("stateSelect").value;
+    let district = document.getElementById("districtSelect").value;
+
+    // Clear errors
+    document.querySelectorAll("small.text-danger").forEach(e => e.innerText = "");
+
+    // Name
+    if (!/^[A-Za-z\s]{3,}$/.test(name)) {
+        document.getElementById("nameError").innerText = "Enter valid name (min 3 letters)";
+        valid = false;
+    }
+
+    // Phone
+    if (phone && !/^[0-9]{10}$/.test(phone)) {
+        document.getElementById("phoneError").innerText = "Enter 10 digit mobile number";
+        valid = false;
+    }
+
+    // Username
+    if (username.length < 4) {
+        document.getElementById("usernameError").innerText = "Minimum 4 characters required";
+        valid = false;
+    }
+
+    // Password
+    if (password.length < 6) {
+        document.getElementById("passwordError").innerText = "Minimum 6 characters required";
+        valid = false;
+    }
+
+    // Email
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+        document.getElementById("emailError").innerText = "Enter valid email address";
+        valid = false;
+    }
+
+    // Category
+    if (category === "") {
+        document.getElementById("categoryError").innerText = "Select category";
+        valid = false;
+    }
+
+    // State
+    if (state === "") {
+        document.getElementById("stateError").innerText = "Select state";
+        valid = false;
+    }
+
+    // District
+    if (district === "") {
+        document.getElementById("districtError").innerText = "Select district";
+        valid = false;
+    }
+
+    return valid;
+}
+</script>
+
+{% endblock %}

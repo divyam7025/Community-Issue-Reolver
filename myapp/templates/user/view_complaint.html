@@ -1,0 +1,61 @@
+{% extends 'user/header.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <h4>My Complaints</h4>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Category</th>
+                <th>Assigned Worker</th>
+                <th>Status</th>
+                <th>Image</th>
+                <th>Created On</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for c in complaints %}
+            <tr>
+                <td>{{ c.subject }}</td>
+                <td>{{ c.category.name }}</td>
+
+                <td>
+                    {% if c.assigned_worker %}
+                        {{ c.assigned_worker.name }}
+                    {% else %}
+                        Not Assigned
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if c.status == 'Pending' %}
+                        <span class="badge bg-warning">Pending</span>
+                    {% elif c.status == 'Resolved' %}
+                        <span class="badge bg-success">Resolved</span>
+                    {% else %}
+                        <span class="badge bg-info">{{ c.status }}</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if c.image %}
+                        <img src="{{ c.image.url }}" width="80">
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+
+                <td>{{ c.created_at|date:"d M Y" }}</td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="6" class="text-center">No complaints found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

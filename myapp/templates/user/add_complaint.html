@@ -1,0 +1,188 @@
+{% extends 'user/header.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    /* Container and card */
+    .card {
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        transition: box-shadow 0.3s ease;
+    }
+    .card:hover {
+        box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+
+    /* Card header */
+    .card-header {
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+        font-weight: 700;
+        font-size: 1.5rem;
+        letter-spacing: 1px;
+        background: linear-gradient(90deg, #dc3545, #bb2d3b);
+        box-shadow: inset 0 -3px 5px rgba(0,0,0,0.15);
+    }
+
+    /* Form labels */
+    label.form-label {
+        font-weight: 600;
+        color: #444;
+    }
+
+    /* Form inputs */
+    .form-control, .form-select {
+        border-radius: 8px;
+        border: 1.5px solid #ddd;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        padding: 10px 14px;
+        font-size: 1rem;
+    }
+    .form-control:focus, .form-select:focus {
+        border-color: #dc3545;
+        box-shadow: 0 0 8px rgba(220,53,69,0.4);
+        outline: none;
+    }
+
+    /* Textarea */
+    textarea.form-control {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    /* Button */
+    .btn-danger {
+        background: linear-gradient(90deg, #dc3545, #bb2d3b);
+        border: none;
+        border-radius: 50px;
+        padding: 12px 40px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        transition: background 0.4s ease;
+        box-shadow: 0 5px 15px rgba(220,53,69,0.4);
+    }
+    .btn-danger:hover {
+        background: linear-gradient(90deg, #bb2d3b, #dc3545);
+        box-shadow: 0 7px 20px rgba(187,45,59,0.7);
+    }
+
+    /* District options animation */
+    #districtSelect option {
+        transition: opacity 0.3s ease;
+    }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+
+            <div class="card shadow border-0">
+                <div class="card-header text-white text-center">
+                    Register Complaint
+                </div>
+
+                <div class="card-body px-4 py-4">
+
+                    <form method="post" enctype="multipart/form-data" action="{% url 'complaint_register' %}">
+                        {% csrf_token %}
+
+                        <!-- CATEGORY -->
+                        <div class="mb-4">
+                            <label class="form-label">Category</label>
+                            <select name="category" class="form-select" required>
+                                <option value="" disabled selected>Select Category</option>
+                                {% for c in categories %}
+                                    <option value="{{ c.category_id }}">{{ c.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- SUBJECT -->
+                        <div class="mb-4">
+                            <label class="form-label">Subject</label>
+                            <input type="text" name="subject" class="form-control" placeholder="Enter the subject" required>
+                        </div>
+
+                        <!-- COMPLAINT -->
+                        <div class="mb-4">
+                            <label class="form-label">Complaint</label>
+                            <textarea name="complaint" class="form-control" placeholder="Describe your complaint..." rows="5" required></textarea>
+                        </div>
+
+                        <!-- STATE & DISTRICT -->
+                        <div class="row mb-4 g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">State</label>
+                                <select name="state" id="stateSelect" class="form-select" required>
+                                    <option value="" disabled selected>Select State</option>
+                                    {% for s in states %}
+                                        <option value="{{ s.state_id }}">{{ s.state_name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">District</label>
+                                <select name="district" id="districtSelect" class="form-select" required>
+                                    <option value="" disabled selected>Select District</option>
+                                    {% for d in districts %}
+                                        <option value="{{ d.district_id }}" data-state="{{ d.state.state_id }}">{{ d.district_name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- PLACE -->
+                        <div class="mb-4">
+                            <label class="form-label">Place (optional)</label>
+                            <input type="text" name="place" class="form-control" placeholder="Enter place (if any)">
+                        </div>
+
+                        <!-- IMAGE -->
+                        <div class="mb-4">
+                            <label class="form-label">Image (optional)</label>
+                            <input type="file" name="image" class="form-control" accept="image/*">
+                        </div>
+
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-danger px-5">
+                                Submit Complaint
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- STATE → DISTRICT FILTER (NO AJAX) -->
+<script>
+    document.getElementById('stateSelect').addEventListener('change', function () {
+        let stateId = this.value;
+        let districtSelect = document.getElementById('districtSelect');
+        let options = districtSelect.options;
+
+        districtSelect.value = "";
+
+        for (let i = 0; i < options.length; i++) {
+            let option = options[i];
+            let optionState = option.getAttribute('data-state');
+
+            if (!optionState || optionState === stateId) {
+                option.style.display = 'block';
+                option.style.opacity = '1';
+                option.disabled = false;
+            } else {
+                option.style.display = 'none';
+                option.style.opacity = '0';
+                option.disabled = true;
+            }
+        }
+    });
+</script>
+
+{% endblock %}

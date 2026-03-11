@@ -1,0 +1,178 @@
+{% extends 'master/header.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    body {
+        background: #f5f8ff;
+    }
+
+    .page-title {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border-radius: 16px;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+
+    .glass-card {
+        border-radius: 18px;
+        background: rgba(255,255,255,0.92);
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+    }
+
+    .glass-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+    }
+
+    .icon-circle {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #e3f2ff, #f1e8ff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: auto;
+        font-size: 34px;
+        color: #0d6efd;
+        box-shadow: inset 0 0 12px rgba(0,0,0,0.05);
+    }
+
+    .form-control-lg,
+    .form-select-lg {
+        border-radius: 12px;
+        transition: 0.2s;
+    }
+
+    .form-control-lg:focus,
+    .form-select-lg:focus {
+        box-shadow: 0 0 0 0.25rem rgba(13,110,253,.2);
+    }
+
+    .table thead {
+        background: linear-gradient(45deg, #0d6efd, #6610f2);
+        color: white;
+    }
+
+    .table tbody tr {
+        transition: background 0.2s;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f1f6ff;
+    }
+</style>
+
+<div class="container py-5">
+
+    <!-- Page Title -->
+    <h2 class="text-center p-4 mb-5 page-title">
+        🗺️ District Management
+    </h2>
+
+    <div class="row g-4">
+
+        <!-- Add District -->
+        <div class="col-md-4">
+            <div class="card glass-card shadow border-0">
+                <div class="card-body text-center p-4">
+
+                    <div class="icon-circle mb-3">
+                        <i class="fa-solid fa-map"></i>
+                    </div>
+
+                    <h4 class="fw-bold mb-3">Add District</h4>
+
+                    {% if messages %}
+                        {% for msg in messages %}
+                            <div class="alert alert-{{ msg.tags }} alert-dismissible fade show">
+                                {{ msg }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="mb-4 text-start">
+                            <label class="form-label fw-semibold">
+                                <i class="fa-solid fa-flag me-1"></i> State
+                            </label>
+                            <select name="state" class="form-select form-select-lg" required>
+                                <option value="">-- Select State --</option>
+                                {% for state in states %}
+                                <option value="{{ state.state_id }}">
+                                    {{ state.state_name }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-4 text-start">
+                            <label class="form-label fw-semibold">
+                                <i class="fa-solid fa-location-dot me-1"></i>
+                                District Name
+                            </label>
+                            <input type="text" name="district_name"
+                                   class="form-control form-control-lg"
+                                   placeholder="Enter district name" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="fa-solid fa-plus me-2"></i> Add District
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- District List -->
+        <div class="col-md-8">
+            <div class="card glass-card shadow border-0">
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold mb-4 text-center">
+                        <i class="fa-solid fa-list me-2"></i> District List
+                    </h4>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle text-center mb-0">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>State</th>
+                                    <th>District</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for district in districts %}
+                                <tr>
+                                    <td>{{ forloop.counter }}</td>
+                                    <td>{{ district.state.state_name }}</td>
+                                    <td class="fw-semibold">
+                                        {{ district.district_name }}
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-muted py-4">
+                                        No districts added
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

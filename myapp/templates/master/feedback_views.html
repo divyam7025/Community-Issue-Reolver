@@ -1,0 +1,192 @@
+{% extends "master/header.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+    .page-title {
+        font-weight: 600;
+        color: #0d47a1;
+    }
+
+    .card {
+        border-radius: 15px;
+    }
+
+    table thead {
+        background: linear-gradient(135deg, #1976d2, #0d47a1);
+        color: #fff;
+    }
+
+    table th, table td {
+        vertical-align: middle;
+    }
+
+    .feedback-text {
+        font-size: 0.95rem;
+        color: #333;
+    }
+
+    .reply-box textarea {
+        border-radius: 10px;
+        resize: none;
+    }
+
+    .reply-box {
+        background: #f5f9ff;
+        padding: 10px;
+        border-radius: 10px;
+        animation: fadeIn 0.3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-5px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge-user {
+        background-color: #e3f2fd;
+        color: #0d47a1;
+        font-weight: 500;
+        padding: 6px 10px;
+        border-radius: 20px;
+    }
+
+    .reply-text {
+        background: #e8f5e9;
+        padding: 8px 12px;
+        border-radius: 10px;
+        font-size: 0.9rem;
+    }
+
+    .alert {
+        border-radius: 12px;
+    }
+</style>
+
+<div class="container mt-4">
+
+    <h3 class="text-center mb-4 page-title">
+        <i class="fa-solid fa-comments"></i> Feedback Management
+    </h3>
+
+    <!-- SUCCESS MESSAGE -->
+    <div class="col-7 m-auto">
+        {% if messages %}
+        <div id="messages-container">
+            {% for message in messages %}
+                <div class="alert alert-success text-center shadow-sm">
+                    <i class="fa-solid fa-circle-check"></i> {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+        <script>
+            setTimeout(() => {
+                const container = document.getElementById('messages-container');
+                if (container) container.style.display = 'none';
+            }, 1800);
+        </script>
+        {% endif %}
+    </div>
+
+    <div class="card shadow border-0">
+        <div class="card-body">
+
+            <h5 class="mb-3 text-primary">
+                <i class="fa-solid fa-list"></i> All Feedbacks
+            </h5>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>User</th>
+                            <th>Feedback</th>
+                            <th>Date</th>
+                            <th>Reply</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        {% for i in data %}
+                        <tr>
+                            <td><strong>{{ forloop.counter }}</strong></td>
+
+                            <td>
+                                <span class="badge-user">
+                                    <i class="fa-solid fa-user"></i> {{ i.user.name }}
+                                </span>
+                            </td>
+
+                            <td class="feedback-text">
+                                {{ i.feedback }}
+                            </td>
+
+                            <td>
+                                <i class="fa-regular fa-calendar"></i>
+                                {{ i.date|date:"M d, Y" }}
+                            </td>
+
+                            <td>
+                                {% if i.reply == None %}
+                                <button onclick="disp('{{ forloop.counter }}')"
+                                        class="btn btn-sm btn-primary mb-2">
+                                    <i class="fa-solid fa-reply"></i> Reply
+                                </button>
+
+                                <div id="fdiv-{{ forloop.counter }}"
+                                     class="reply-form reply-box mt-2"
+                                     style="display:none;">
+
+                                    <form method="post" action="{% url 'reply_feedback' %}">
+                                        {% csrf_token %}
+                                        <input type="hidden" name="fd_id" value="{{ i.fd_id }}">
+
+                                        <textarea class="form-control mb-2"
+                                                  rows="3"
+                                                  name="reply"
+                                                  placeholder="Type reply..."
+                                                  required></textarea>
+
+                                        <button type="submit"
+                                                class="btn btn-success btn-sm">
+                                            <i class="fa-solid fa-paper-plane"></i> Submit
+                                        </button>
+                                    </form>
+                                </div>
+                                {% else %}
+                                <div class="reply-text">
+                                    <i class="fa-solid fa-check text-success"></i>
+                                    {{ i.reply }}
+                                </div>
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">
+                                <i class="fa-solid fa-inbox"></i> No feedback available
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function disp(counter) {
+        document.querySelectorAll('.reply-form').forEach(el => {
+            el.style.display = 'none';
+        });
+
+        document.getElementById('fdiv-' + counter).style.display = 'block';
+    }
+</script>
+
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends 'header.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            {% if messages %}
+                {% for msg in messages %}
+                    <div class="alert alert-info">{{ msg }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4>User Registration</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form method="post" action="{% url 'user_action' %}" onsubmit="return validateForm();">
+                        {% csrf_token %}
+
+                        <div class="form-group mb-3">
+                            <label>Full Name</label>
+                            <input type="text" name="Name" id="name" class="form-control">
+                            <small class="text-danger" id="nameError"></small>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label>Phone</label>
+                            <input type="text" name="phone" id="phone" class="form-control">
+                            <small class="text-danger" id="phoneError"></small>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label>Email</label>
+                            <input type="email" name="Email" id="email" class="form-control">
+                            <small class="text-danger" id="emailError"></small>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label>Address</label>
+                            <textarea name="Address" id="address" class="form-control"></textarea>
+                            <small class="text-danger" id="addressError"></small>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label>Username</label>
+                            <input type="text" name="username" id="username" class="form-control">
+                            <small class="text-danger" id="usernameError"></small>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label>Password</label>
+                            <input type="password" name="password" id="password" class="form-control">
+                            <small class="text-danger" id="passwordError"></small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Register
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ================= JAVASCRIPT VALIDATION ================= -->
+<script>
+function validateForm() {
+    let valid = true;
+
+    // Get values
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const address = document.getElementById("address").value.trim();
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+
+    // Clear errors
+    document.querySelectorAll("small").forEach(e => e.innerText = "");
+
+    // Name validation
+    if (!/^[A-Za-z\s]+$/.test(name)) {
+        document.getElementById("nameError").innerText = "Enter a valid name";
+        valid = false;
+    }
+
+    // Phone validation
+    if (!/^[0-9]{10}$/.test(phone)) {
+        document.getElementById("phoneError").innerText = "Enter 10 digit phone number";
+        valid = false;
+    }
+
+    // Email validation
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+        document.getElementById("emailError").innerText = "Enter a valid email";
+        valid = false;
+    }
+
+    // Address validation
+    if (address.length < 5) {
+        document.getElementById("addressError").innerText = "Address too short";
+        valid = false;
+    }
+
+    // Username validation
+    if (username.length < 4) {
+        document.getElementById("usernameError").innerText = "Minimum 4 characters required";
+        valid = false;
+    }
+
+    // Password validation
+    if (password.length < 6) {
+        document.getElementById("passwordError").innerText = "Minimum 6 characters required";
+        valid = false;
+    }
+
+    return valid;
+}
+</script>
+
+{% endblock %}
